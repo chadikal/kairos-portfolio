@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 
 const origin = process.env.SMOKE_ORIGIN || 'http://127.0.0.1:3000';
 const response = await fetch(origin);
@@ -7,7 +7,16 @@ const html = await response.text();
 assert.match(html, /<title>KAIROS \| Interface Tech/);
 assert.match(html, /<html[^>]+lang="en"/);
 assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'Exactly one h1');
-for (const id of ['main', 'home', 'work', 'services', 'about', 'contact']) {
+for (const id of [
+  'main',
+  'home',
+  'work',
+  'services',
+  'process',
+  'about',
+  'faq',
+  'contact',
+]) {
   assert.ok(html.includes(`id="${id}"`), `Missing section: ${id}`);
 }
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
@@ -18,13 +27,37 @@ const anchorTargets = [...html.matchAll(/href="#([^"]*)"/g)].map(
 for (const target of anchorTargets) {
   assert.ok(ids.includes(target), `Broken anchor: #${target}`);
 }
-assert.match(html, /aria-controls="primary-navigation"/);
+assert.match(html, /aria-controls="navigation-drawer"/);
+assert.match(html, /<dialog[^>]+id="navigation-drawer"/);
 assert.match(html, /aria-expanded="false"/);
 assert.match(html, /Skip to content/);
-assert.match(html, /Techblade/);
+assert.match(html, /Selected project/);
+assert.doesNotMatch(html, /Techblade|TechBlade/);
 assert.match(html, /Bon Marché/);
 assert.match(html, /Project imagery to be added/);
-assert.match(html, /Details coming soon/);
+assert.match(html, /WhatsApp/);
+assert.match(html, /href="https:\/\/wa\.me\/96176783031"/);
+assert.match(html, /href="mailto:chadikal12@gmail\.com"/);
+assert.match(html, /href="https:\/\/www\.instagram\.com\/kairos_leb\?/);
+assert.match(html, /<html[^>]+dir="ltr"/);
+assert.equal((html.match(/<details\b/g) || []).length, 5);
+assert.ok(
+  [...html.matchAll(/<a\b[^>]*>/g)].some(
+    ([tag]) => tag.includes('href="/ar"') && tag.includes('lang="ar"'),
+  ),
+  'Arabic language link must exist',
+);
+const arabicResponse = await fetch(new URL('/ar', origin));
+assert.equal(arabicResponse.status, 200);
+const arabicHtml = await arabicResponse.text();
+assert.match(arabicHtml, /<html[^>]+lang="ar"[^>]+dir="rtl"/);
+assert.match(arabicHtml, /من التصميم إلى التجربة/);
+assert.match(arabicHtml, /أسئلة شائعة/);
+assert.doesNotMatch(
+  arabicHtml,
+  /Skip to content|Project details coming soon|Details coming soon/,
+);
+assert.equal((arabicHtml.match(/<details\b/g) || []).length, 5);
 assert.doesNotMatch(
   html,
   /href="(?:#|mailto:|https?:\/\/(?:instagram|github)\.com\/?)(?:"|>)/,
@@ -43,11 +76,19 @@ assert.ok(images.length >= 1, 'The homepage must contain its hero artwork');
 for (const img of images) {
   assert.match(
     img,
-    /\balt="[^"]+"/,
-    'Brand images need useful alternative text',
+    /\balt="[^"]*"/,
+    'Images need alternative text, empty for decorative copies',
   );
-  assert.match(img, /\bwidth="\d+"/);
-  assert.match(img, /\bheight="\d+"/);
+  if (/\balt=""/.test(img)) {
+    assert.match(img, /\baria-hidden="true"/, 'Decorative copies stay hidden');
+  }
+  if (/\bdata-nimg="fill"/.test(img)) {
+    assert.match(img, /position:absolute/);
+    assert.match(img, /height:100%;width:100%/);
+  } else {
+    assert.match(img, /\bwidth="\d+"/);
+    assert.match(img, /\bheight="\d+"/);
+  }
 }
 const iconTags = [
   ...html.matchAll(/<link\b[^>]*\brel="(?:icon|apple-touch-icon)"[^>]*>/g),
@@ -55,9 +96,10 @@ const iconTags = [
 const iconPaths = iconTags
   .map((tag) => tag.match(/\bhref="([^"]+)"/)?.[1])
   .filter(Boolean);
-assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v3.svg')));
-assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v3-16.png')));
-assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v3-32.png')));
+assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v5-16.png')));
+assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v5-32.png')));
+assert.ok(iconPaths.some((path) => path.includes('kairos-favicon-v5-180.png')));
+assert.ok(!iconPaths.some((path) => path.includes('kairos-favicon-v3')));
 assert.ok(
   !iconPaths.some((path) => /^\/(?:icon|apple-icon)\.png/.test(path)),
   'Old illustration icons must not remain in metadata',

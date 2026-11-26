@@ -2,6 +2,10 @@
 
 Date: 2026-11-06. Runtime: existing Node.js 22.20.0 and npm 10.9.3 on Windows. The runtime was selected in command-local PATH only. No global runtime, credentials, or toolkit configuration were changed.
 
+## Current checks
+
+Run `npm run check`, `npm test`, and `npm run build` before publishing a branch. See the [browser regression setup](../README.md#verification-and-next-milestone), [route and navigation coverage](CLEAN_SECTION_ROUTES.md), and [hourglass first-frame verification](HERO_FIRST_FRAME.md). Generated QA captures stay local under `test-results/` or `docs/visual/`. Reports below describe historical work and its original verification limits.
+
 ## Upper-right cinematic spotlight
 
 See [the spotlight report](HERO_SPOTLIGHT.md) for direct reference comparison, actual Chrome hero inspection at 320/390/768/1024/1440px, quality checks and remaining device-review limits. Existing artwork, ground lighting and approved page rules are unchanged. No deployment.

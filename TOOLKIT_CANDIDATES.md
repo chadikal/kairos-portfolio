@@ -2,6 +2,8 @@
 
 These are proposals for later extraction, not changes to the toolkit. Branding, business copy, artwork, and project data must stay in this portfolio. Each proposal needs review and verification before promotion.
 
+Responsive navigation exposes section-aware `aria-current="location"`. CSS tokens provide header blur, quiet card borders and primary and secondary buttons. Keep section observation configurable through navigation items and recheck contrast after remapping gradient colors. See [navigation architecture and verification](docs/CLEAN_SECTION_ROUTES.md).
+
 | Candidate / source                                                     | Reusable behavior                                                                                                                   | Dependencies and customization                                                                                                             | Accessibility / next validation                                                                                                         |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `ResponsiveNavigation` / `src/components/ui/responsive-navigation.tsx` | Desktop links and mobile disclosure; Escape closes and restores toggle focus; link selection and desktop breakpoint reset the menu. | React only. Brand, items and CTA supplied as props. Map navigation classes to semantic tokens; keep CSS and matchMedia breakpoint aligned. | Labeled nav, native button, expanded/controls state. Verify keyboard, screen readers, resize with open menu and long labels on devices. |
@@ -15,3 +17,11 @@ These are proposals for later extraction, not changes to the toolkit. Branding, 
 Example composition: `<Section id="work" index="01" eyebrow="WORK" title="Selected projects">…</Section>`. All components have explicit TypeScript props. Formatting, lint, strict types and build are verified at project level; this is not yet a standalone, published component library. Components were authored for this owner-controlled project and have no separate third-party source license.
 
 Potential toolkit documentation improvements: a portable provenance snapshot format, an asset-preservation checklist, and a contact placeholder convention. No automatic transfer is authorized or performed during Milestone 1.
+
+## Bilingual expansion patterns
+
+`Faq` (`src/components/ui/faq.tsx`) and `ScrollReveal` (`src/components/ui/scroll-reveal.tsx`) were authored locally for this repository on 2026-11-07. They use React and native browser capabilities with no additional package or separate source license. FAQ items are supplied through props and use independent native disclosures with progressively enhanced CSS expansion. The reveal controller observes `[data-reveal]`, sequences cards by rendered row, unobserves after first entry and respects reduced motion. Content is visible without JavaScript. See `scripts/clean-navigation-check.mjs` and `scripts/scroll-reveal-check.mjs` for regression coverage. Extraction remains subject to separate review.
+
+## Comprehensive refinement patterns
+
+`HeroLighting`, `LanguageSwitcher`, `BidiText` and `section-position.ts` were authored locally on 2026-11-07. The hero lighting uses a static SVG. Language restoration validates a short-lived destination record and restores relative section progress after fonts settle. `BidiText` isolates Latin brand and tool names. See the [first-frame regression](docs/HERO_FIRST_FRAME.md) and [language restoration coverage](docs/CLEAN_SECTION_ROUTES.md).

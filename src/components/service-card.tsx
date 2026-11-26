@@ -1,3 +1,5 @@
+import { BidiText } from './ui/bidi-text';
+
 type ServiceCardProps = {
   number: string;
   title: string;
@@ -11,15 +13,23 @@ export function ServiceCard({
   code,
 }: ServiceCardProps) {
   return (
-    <article className="service-card">
+    <article
+      className="service-card surface-feedback"
+      data-reveal
+      data-reveal-kind="card"
+    >
       <div className="service-topline">
-        <span className="technical">{number}</span>
-        <span className="service-symbol" aria-hidden="true">
+        <bdi className="technical">{number}</bdi>
+        <span className="service-symbol" aria-hidden="true" dir="ltr">
           {code}
         </span>
       </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <h3>
+        <BidiText>{title}</BidiText>
+      </h3>
+      <p>
+        <BidiText>{description}</BidiText>
+      </p>
     </article>
   );
 }

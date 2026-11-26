@@ -46,6 +46,8 @@ next-env.d.ts
 coverage/
 playwright-report/
 test-results/
+# Generated visual verification output. Existing tracked proofs remain versioned.
+/docs/visual/
 *.log
 *.key
 *.p12

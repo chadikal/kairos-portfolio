@@ -21,37 +21,44 @@ Open <http://localhost:3000>. On Windows, use `npm.cmd` if PowerShell blocks the
 npm run check     # Prettier, ESLint, strict TypeScript and generated route types
 npm run build     # Optimized production build
 npm start        # Serve the production build locally
+npm test         # Contact, routes, reading position, reveal order and hero entrance
+npm run verify:smoke # HTTP checks for both languages
 ```
 
-No environment variables are required for local use. Copy `.env.example` to `.env.local` and set `SITE_URL` to the confirmed production origin before a future deployment. Until then, Next.js resolves social image URLs against localhost. Indexing is intentionally disabled in `src/app/layout.tsx`; enable it only when the content and domain are ready. Do not commit local environment files.
+No environment variables are required for local use. Copy `.env.example` to `.env.local` and set `SITE_URL` to the confirmed production origin before a future deployment. Until then, Next.js resolves social image URLs against localhost. Indexing is intentionally disabled in `src/app/[lang]/layout.tsx`; enable it only when the content and domain are ready. Do not commit local environment files.
 
 ## Homepage
 
 - Responsive navigation and footer with the supplied silver KAIROS / INTERFACE TECH bitmap wordmark, mobile menu, contact CTA, and skip link.
 - Hero with the existing crisp transparent hourglass K, contact-point ground lighting, and both primary actions.
-- Selected Work: explicitly labeled Techblade and Bon Marché placeholders, plus a future-project slot.
+- Selected Work: the bilingual Bon Marché case study, an unnamed project, and a future-project slot. The unnamed client must remain private until publication is approved.
 - Four focused frontend services.
-- Clean, text-only About section with a personal introduction, direct client communication, and the meaning of KAIROS.
-- Contact placeholders for email, Instagram, and GitHub.
+- About section with a supplied portrait, personal introduction, direct client communication, and the meaning of KAIROS.
+- Four-step How I Work section and a native keyboard-accessible FAQ.
+- Confirmed Instagram, WhatsApp, and email contact links.
+- English at `/` (also `/en`) and Arabic at `/ar`, with localized metadata and RTL layout.
 - Footer navigation and copyright.
 
-Project imagery, descriptions, outcomes, URLs, and contact details have deliberately not been invented. Placeholder project cards and missing contact channels are noninteractive. Navigation and hero actions link to real homepage sections.
+The Bon Marché case study includes approved fictional demo screenshots. The remaining project placeholders are noninteractive. Contact destinations confirmed by the owner are in `src/content/contact.ts`. Blank or invalid values render noninteractive placeholders. Navigation and hero actions link to real homepage sections.
 
 ## Structure
 
 ```text
-src/app/                  Homepage, layout, metadata images, brand tokens and styles
-src/components/ui/        Generic navigation, button link, section, and arrow
-src/components/           Project, service, and contact presentation components
-src/content/site.ts       Navigation, projects, services, contact configuration
+src/app/[lang]/           Localized server-rendered routes, root layout and metadata
+src/app/                  Metadata images, brand tokens and styles
+src/components/ui/        Navigation, buttons, sections, FAQ, scroll reveals and arrow
+src/components/           Shared portfolio page and presentation components
+src/content/site.ts       Projects and English service data
+src/content/dictionaries.ts English and Arabic interface content
+src/content/contact.ts    Confirmed contact configuration and URL validation
 public/brand/             Original supplied assets, unchanged; edited hero in derived/
 TOOLKIT_CANDIDATES.md      Proposed future extractions (no toolkit changes)
 docs/                     Provenance, asset inventory, and verification report
 ```
 
-The App Router renders the page on the server. Only the responsive navigation requires a client boundary. Next Image provides responsive image sizing; `next/font` optimizes and self-hosts Space Grotesk, Inter, IBM Plex Mono, and the prepared IBM Plex Sans Arabic font. Arabic typography is prepared; translated content and RTL layouts are future work. No animation library, backend, contact form, or analytics is included.
+The App Router prerenders English and Arabic on the server. Rewrites serve clean paths such as `/services` and `/ar/services`. The language switcher transfers the current section, relative position and open FAQ answer through a short-lived session record, then restores reading position after font layout settles. See [localized routes and scroll behavior](docs/CLEAN_SECTION_ROUTES.md).
 
-CSS variables centralize brand colors and typography. A continuous radial-gradient atmosphere spans the whole page and footer on navy, strongest near the hero; it uses no background image, animation, canvas, or blend modes. Layouts switch to stacked content on small screens, with reduced-motion and forced-color support. Shared responsive spacing tokens control section/heading/footer gaps. Header height tokens also set native-anchor clearance; the mobile dropdown does not expand the sticky bar or move page content. The mobile disclosure closes on Escape, link selection, and transition to desktop. Escape returns focus to the toggle.
+The mobile navigation is a native dialog drawer. It contains focus while open and returns focus to the menu toggle on close. The language highlight completes its slide before the drawer closes and locale navigation begins. Reduced-motion preferences skip the slide and drawer animation. The [hourglass entrance](docs/HERO_FIRST_FRAME.md) also respects reduced motion and uses a conditional first-paint gate for eligible desktop visits.
 
 ## Assets and ownership
 
@@ -59,4 +66,6 @@ See [asset inventory](docs/ASSETS.md) for source roles and preservation details.
 
 ## Verification and next milestone
 
-See [verification](docs/VERIFICATION.md) for executed checks and remaining manual review. [Milestone 1.3 visual corrections](docs/M13_VISUAL_CORRECTIONS.md) records the latest source findings, favicon, spacing and scroll corrections, and unverified browser checks. [The initial 1.3 report](docs/MILESTONE_1_3.md) remains as history; no Milestone 1.4 has begun. [Milestone 1.2](docs/MILESTONE_1_2.md) records the preceding branding corrections. [Milestone 1.1](docs/MILESTONE_1_1.md) preserves the earlier refinement history. Before publication, supply approved project material, professional contact links, and the final domain. Then refine the case studies and complete device, keyboard, screen-reader, and visual review. Deployment is a separate milestone.
+See [verification notes](docs/VERIFICATION.md) for current commands and historical results. Physical-device and screen-reader review remain separate from the automated checks.
+
+To repeat browser coverage, start the production server with `npm run start -- --port 3117` and isolated Chrome with `--remote-debugging-port=9450`, then run `npm run verify:browser`. Use `QA_ORIGIN` and `CDP_ORIGIN` to override those addresses. The regression covers localized routes, reading position, navigation, drawers, language switching, FAQ and reduced motion. It writes evidence to ignored `test-results/`.

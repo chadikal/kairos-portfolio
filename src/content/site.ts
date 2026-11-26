@@ -1,16 +1,9 @@
 import type { Project } from '@/components/project-card';
-import type { NavigationItem } from '@/components/ui/responsive-navigation';
-import type { ContactChannelProps } from '@/components/contact-channel';
-export const navigation: readonly NavigationItem[] = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-];
 // Replace placeholders only with client-approved content and imagery.
-export const projects: Project[] = [
+export const projects: Omit<Project, 'projectLabel' | 'details'>[] = [
   {
-    title: 'Techblade',
+    // Restore the client name only after portfolio publication is confirmed.
+    title: 'Selected project',
     number: '01',
     status: 'Preview pending',
     placeholder: 'Project imagery to be added',
@@ -18,6 +11,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Bon Marché',
+    caseStudySlug: 'bon-marche-pos',
     number: '02',
     status: 'Preview pending',
     placeholder: 'Project imagery to be added',
@@ -29,34 +23,29 @@ export const services = [
     number: '01',
     title: 'Figma / Adobe XD to Code',
     description:
-      'Your design, thoughtfully translated into a working website. Careful attention to the details that make it yours.',
+      'Turning existing layouts into responsive, interactive websites while preserving the original visual direction.',
     code: '</>',
   },
   {
     number: '02',
     title: 'Responsive Website Development',
     description:
-      'Layouts that feel considered on every screen, from a phone in your hand to a full desktop display.',
+      'Building adaptable websites with polished interactions, reusable components, and attention to performance.',
     code: '↔',
   },
   {
     number: '03',
-    title: 'Frontend Implementation',
+    title: 'Website Design & Development',
     description:
-      'Interactive interfaces built with clear structure, reusable components, and care for the experience.',
+      "Starting without a finished layout? I can help shape the interface and build the website, depending on the project's scope.",
     code: '{ }',
   },
   {
     number: '04',
     title: 'Website Interface Improvements',
     description:
-      'Thoughtful refinements to an existing interface, with a focus on usability, consistency, and responsive behavior.',
+      'Refining existing websites through better usability, layout consistency, responsiveness, and interaction details.',
     code: '⌘',
   },
 ];
 // Intentionally no guessed email addresses, handles, or profile URLs.
-export const contactChannels: ContactChannelProps[] = [
-  { label: 'Email' },
-  { label: 'Instagram' },
-  { label: 'GitHub' },
-];

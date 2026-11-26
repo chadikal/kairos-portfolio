@@ -1,5 +1,7 @@
 # Brand asset inventory
 
+The current favicon uses the version 5 PNGs under `public/brand/derived` and `src/app/favicon.ico`. The six Bon Marché screenshots under `public/projects/bon-marche-pos` are [approved demo assets](BON_MARCHE_SCREENSHOTS.md).
+
 The [upper-right cinematic spotlight](HERO_SPOTLIGHT.md) adds only CSS lighting behind the existing hero. No image asset was changed or generated for that follow-up; existing wordmark and ground reflections are preserved.
 
 All six supplied originals in `public/brand` remain byte-for-byte unchanged, including the newly supplied `KAIROS Interface Tech Wordmark Logo.png`. Derivatives live in `public/brand/derived`; they never overwrite source artwork.
@@ -14,7 +16,7 @@ All six supplied originals in `public/brand` remain byte-for-byte unchanged, inc
 | `Kairos-instagram-profile-logo.jpeg`       | Original social identity image retained; not rendered on the homepage.                                             |
 | `Kairos-Logo.jpeg`                         | Original full artwork retained; unchanged copy remains the Open Graph image.                                       |
 
-Navbar and footer now use `derived/kairos-interface-tech-wordmark.png`: a lossless 1980 × 404 crop of the newly supplied transparent original, with its silver letterforms, kerning, gradients, subtitle and purple ornaments. Crop rectangle: left 96, top 156, width 1980, height 404; no resampling, recoloring, alpha modification, font substitution or tracing. All retained decoded RGBA pixels match the original. Next Image serves this PNG with `unoptimized` to avoid lossy brand-image encoding. Display widths are 160px desktop and 144px mobile; both links keep a 44px minimum target. About remains text-only. See [size proof](visual/brand-wordmark-sizes.png) and [current report](BRAND_FIDELITY_AND_LIGHTING.md).
+Navbar and footer now use `derived/kairos-interface-tech-wordmark.png`: a lossless 1980 × 404 crop of the newly supplied transparent original, with its silver letterforms, kerning, gradients, subtitle and purple ornaments. Crop rectangle: left 96, top 156, width 1980, height 404; no resampling, recoloring, alpha modification, font substitution or tracing. All retained decoded RGBA pixels match the original. Next Image serves this PNG with `unoptimized` to avoid lossy brand-image encoding. Display widths are 160px desktop and 144px mobile; both links keep a 44px minimum target. About now uses the unchanged user-supplied `public/profile/Profile.png` through Next Image; see [portrait handling and verification](HOMEPAGE_COPY_ABOUT.md). See [size proof](visual/brand-wordmark-sizes.png) and [current report](BRAND_FIDELITY_AND_LIGHTING.md).
 
 ## Transparency and edge refinement
 
