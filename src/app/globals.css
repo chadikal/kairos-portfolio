@@ -1646,31 +1646,6 @@ a.contact-channel:is(:hover, :focus-visible) {
 a.contact-channel:is(:hover, :focus-visible) .channel-value {
   color: var(--foreground);
 }
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.process-grid li,
-.process-grid .service-card {
-  height: 100%;
-}
-.process-grid .service-card {
-  --feedback-lift: 0px;
-  --feedback-border: rgb(169 178 204 / 30%);
-  --feedback-shadow: var(--surface-edge);
-}
-.process-grid .service-card::before {
-  content: '';
-  display: block;
-  width: 32px;
-  height: 1px;
-  margin-block-end: 22px;
-  background: linear-gradient(90deg, var(--primary), var(--pink));
-}
 .faq-list {
   max-width: 940px;
 }
@@ -1891,8 +1866,7 @@ html[lang='ar'] {
   .hero-eyebrow {
     font-size: 9px;
   }
-  .services-grid,
-  .process-grid {
+  .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .service-topline {
@@ -2215,8 +2189,7 @@ html[lang='ar'] {
   }
 }
 @media (max-width: 440px) {
-  .services-grid,
-  .process-grid {
+  .services-grid {
     grid-template-columns: 1fr;
   }
   .service-topline {
@@ -2244,6 +2217,118 @@ html[lang='ar'] {
   .contact-channel {
     padding: 18px 14px;
     gap: 10px;
+  }
+}
+.process-grid {
+  --process-marker-size: 32px;
+  --process-marker-center: 30px;
+  --process-gutter: 44px;
+  --process-gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--process-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--process-gutter);
+}
+.process-grid li {
+  position: relative;
+}
+.process-grid li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--process-marker-center);
+  /* Reach the same point on the next step, regardless of this card's height. */
+  inset-block-end: calc(
+    -1 * (var(--process-gap) + var(--process-marker-center))
+  );
+  inset-inline-start: calc(
+    var(--process-marker-size) / 2 - var(--process-gutter) - 0.5px
+  );
+  border-inline-start: 1px solid var(--border-lit);
+}
+.process-grid .service-card {
+  --feedback-lift: 0px;
+  --feedback-border: rgb(169 178 204 / 30%);
+  --feedback-shadow: var(--surface-edge);
+  --process-card-inset: 16px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 12px;
+  padding: 14px var(--process-card-inset) 16px;
+}
+.process-grid .service-card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--process-card-inset);
+  inline-size: 32px;
+  block-size: 1px;
+  background: linear-gradient(90deg, var(--primary), var(--pink));
+}
+.process-grid .service-topline {
+  display: contents;
+}
+.process-grid .service-topline .technical {
+  position: absolute;
+  inset-block-start: calc(
+    var(--process-marker-center) - var(--process-marker-size) / 2 - 1px
+  );
+  inset-inline-start: calc(-1 * var(--process-gutter) - 1px);
+  display: grid;
+  place-items: center;
+  direction: inherit;
+  inline-size: var(--process-marker-size);
+  block-size: var(--process-marker-size);
+  border: 1px solid var(--border-lit);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.process-grid .service-symbol {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.process-grid h3 {
+  grid-column: 1;
+  grid-row: 1;
+  margin-block-end: 0;
+  font-size: 20px;
+}
+.process-grid .service-card p {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.process-grid .service-symbol > svg {
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline: calc((1ch - 1em) / 2);
+}
+[dir='rtl'] .process-grid > li:first-child .service-symbol > svg {
+  scale: -1 1;
+}
+@media (min-width: 768px) {
+  .process-grid {
+    --process-marker-size: 38px;
+    --process-marker-center: 36px;
+    --process-gutter: 60px;
+    --process-gap: 18px;
+    max-inline-size: clamp(41rem, 80vw, 48rem);
+    margin-inline: auto;
+  }
+  .process-grid .service-card {
+    --process-card-inset: 24px;
+    gap: 8px 16px;
+    padding-block: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

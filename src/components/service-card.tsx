@@ -1,4 +1,5 @@
 import { BidiText } from './ui/bidi-text';
+import { Arrow } from './ui/arrow';
 
 type ServiceCardProps = {
   number: string;
@@ -21,7 +22,7 @@ export function ServiceCard({
       <div className="service-topline">
         <bdi className="technical">{number}</bdi>
         <span className="service-symbol" aria-hidden="true" dir="ltr">
-          {code}
+          {code === 'arrow-up-right' ? <Arrow diagonal /> : code}
         </span>
       </div>
       <h3>

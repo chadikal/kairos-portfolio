@@ -79,7 +79,7 @@ const en = {
         title: 'Let’s Talk',
         description:
           'Tell me what you need and share your design or project requirements.',
-        code: '↗',
+        code: 'arrow-up-right',
       },
       {
         number: '02',
@@ -294,7 +294,7 @@ const ar: Dictionary = {
         number: '01',
         title: 'لنتحدث',
         description: 'أخبرني بما تحتاجه وشاركني التصميم أو متطلبات المشروع.',
-        code: '↗',
+        code: 'arrow-up-right',
       },
       {
         number: '02',
